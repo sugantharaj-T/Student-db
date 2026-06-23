@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>
+    Student Performance Report
+</h2>
+
+<hr>
+
+<h4>
+    Name:
+    {{ student.full_name }}
+</h4>
+
+<p>
+    Email:
+    {{ student.email }}
+</p>
+
+<p>
+    Mobile:
+    {{ student.mobile }}
+</p>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Course</th>
+        <th>Internal</th>
+        <th>External</th>
+        <th>Total</th>
+        <th>Grade</th>
+    </tr>
+
+    {% for mark in marks %}
+
+    <tr>
+
+        <td>{{ mark.course }}</td>
+
+        <td>{{ mark.internal_marks }}</td>
+
+        <td>{{ mark.external_marks }}</td>
+
+        <td>{{ mark.total_marks }}</td>
+
+        <td>{{ mark.grade }}</td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

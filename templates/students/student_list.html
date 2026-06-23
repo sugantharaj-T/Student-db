@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between mb-3">
+
+```
+<h2>Students</h2>
+
+<div>
+    <a href="/students/add/" class="btn btn-primary">
+        Add Student
+    </a>
+
+    <a href="/students/export/" class="btn btn-success">
+        Export CSV
+    </a>
+</div>
+```
+
+</div>
+
+<form method="GET" class="mb-3">
+
+```
+<input
+    type="text"
+    name="search"
+    class="form-control shadow"
+    placeholder="Search Student">
+```
+
+</form>
+
+<table class="table table-hover table-striped shadow">
+
+```
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Photo</th>
+    <th>Actions</th>
+</tr>
+
+{% for student in students %}
+
+<tr>
+
+    <td>{{ student.id }}</td>
+
+    <td>{{ student.full_name }}</td>
+
+    <td>{{ student.email }}</td>
+
+    <td>
+        {% if student.profile_picture %}
+        <img src="{{ student.profile_picture.url }}"
+             width="50"
+             height="50">
+        {% endif %}
+    </td>
+
+    <td>
+
+        <a href="/students/update/{{ student.id }}/"
+           class="btn btn-warning btn-sm">
+            Edit
+        </a>
+
+        <a href="/students/delete/{{ student.id }}/"
+           class="btn btn-danger btn-sm"
+           onclick="return confirm('Delete this student?')">
+            Delete
+        </a>
+
+        <a href="/marks/report/{{ student.id }}/"
+           class="btn btn-info btn-sm">
+            Report
+        </a>
+
+    </td>
+
+</tr>
+
+{% endfor %}
+```
+
+</table>
+
+<nav>
+
+<ul class="pagination">
+
+```
+{% if students.has_previous %}
+
+<li class="page-item">
+
+    <a class="page-link"
+       href="?page={{ students.previous_page_number }}">
+
+        Previous
+
+    </a>
+
+</li>
+
+{% endif %}
+
+<li class="page-item active">
+
+    <span class="page-link">
+
+        {{ students.number }}
+
+    </span>
+
+</li>
+
+{% if students.has_next %}
+
+<li class="page-item">
+
+    <a class="page-link"
+       href="?page={{ students.next_page_number }}">
+
+        Next
+
+    </a>
+
+</li>
+
+{% endif %}
+```
+
+</ul>
+
+</nav>
+
+{% endblock %}
